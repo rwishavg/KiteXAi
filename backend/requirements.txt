@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+kiteconnect
+groq
+feedparser
+python-dotenv
+requests
+pydantic
