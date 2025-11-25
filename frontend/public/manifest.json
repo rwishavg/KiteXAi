@@ -1,0 +1,18 @@
+{
+  "name": "KiteXAi - Portfolio & Investment Manager",
+  "short_name": "KiteXAi",
+  "description": "AI-powered portfolio management with Zerodha Kite integration",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

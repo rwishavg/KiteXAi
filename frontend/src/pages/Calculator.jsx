@@ -135,14 +135,34 @@ export default function Calculator() {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Monthly SIP Amount</label>
-            <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₹</span>
-              <input
-                type="number"
-                value={sipAmount}
-                onChange={(e) => setSipAmount(Number(e.target.value))}
-                className="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-              />
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setSipAmount(Math.max(0, sipAmount - 1000))}
+                className="p-2 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors"
+                type="button"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+                </svg>
+              </button>
+              <div className="relative flex-1">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">₹</span>
+                <input
+                  type="number"
+                  value={sipAmount}
+                  onChange={(e) => setSipAmount(Number(e.target.value))}
+                  className="w-full pl-8 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                />
+              </div>
+              <button
+                onClick={() => setSipAmount(sipAmount + 1000)}
+                className="p-2 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors"
+                type="button"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                </svg>
+              </button>
             </div>
           </div>
 

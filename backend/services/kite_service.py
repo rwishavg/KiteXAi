@@ -50,5 +50,23 @@ class KiteService:
                 {"tradingsymbol": "RELIANCE", "quantity": 10, "average_price": 2400.0, "last_price": 2450.0, "pnl": 500.0, "day_change": 12.0, "day_change_percentage": 0.49},
                 {"tradingsymbol": "TATASTEEL", "quantity": 100, "average_price": 120.0, "last_price": 125.0, "pnl": 500.0, "day_change": 2.5, "day_change_percentage": 2.04}
             ]
-
+    def get_mutual_funds(self):
+        if not self.kite or not self.access_token:
+            # Return mock Mutual Fund data
+            return [
+                {"tradingsymbol": "AXISBLUECHIP", "fund_name": "Axis Bluechip Fund Direct Growth", "quantity": 150.5, "average_price": 45.2, "last_price": 52.8, "pnl": 1143.8, "day_change": 0.5, "day_change_percentage": 0.95},
+                {"tradingsymbol": "MIRAEASSET", "fund_name": "Mirae Asset Large Cap Fund", "quantity": 200.0, "average_price": 78.5, "last_price": 85.2, "pnl": 1340.0, "day_change": -0.2, "day_change_percentage": -0.23},
+                {"tradingsymbol": "PARAGPARIKH", "fund_name": "Parag Parikh Flexi Cap Fund", "quantity": 100.0, "average_price": 55.0, "last_price": 68.5, "pnl": 1350.0, "day_change": 1.2, "day_change_percentage": 1.78}
+            ]
+        try:
+            # Fetch real Mutual Fund holdings using the dedicated API endpoint
+            return self.kite.mf_holdings()
+        except Exception as e:
+            print(f"Error fetching MF holdings: {e}")
+            # Fallback to mock data if API fails (e.g., no access token or network error)
+            return [
+                {"tradingsymbol": "AXISBLUECHIP", "fund_name": "Axis Bluechip Fund Direct Growth", "quantity": 150.5, "average_price": 45.2, "last_price": 52.8, "pnl": 1143.8, "day_change": 0.5, "day_change_percentage": 0.95},
+                {"tradingsymbol": "MIRAEASSET", "fund_name": "Mirae Asset Large Cap Fund", "quantity": 200.0, "average_price": 78.5, "last_price": 85.2, "pnl": 1340.0, "day_change": -0.2, "day_change_percentage": -0.23},
+                {"tradingsymbol": "PARAGPARIKH", "fund_name": "Parag Parikh Flexi Cap Fund", "quantity": 100.0, "average_price": 55.0, "last_price": 68.5, "pnl": 1350.0, "day_change": 1.2, "day_change_percentage": 1.78}
+            ]
 kite_service = KiteService()
