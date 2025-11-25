@@ -6,3 +6,4 @@ feedparser
 python-dotenv
 requests
 pydantic
+python-dateutil

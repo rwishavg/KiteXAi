@@ -153,8 +153,8 @@ export default function MutualFunds() {
                   <tr>
                     <th className="px-6 py-3 font-medium">Fund Name</th>
                     <th className="px-6 py-3 font-medium">Value</th>
-                    <th className="px-6 py-3 font-medium w-32">Monthly SIP</th>
-                    <th className="px-6 py-3 font-medium w-24">Exp. Rate %</th>
+                    <th className="px-6 py-3 font-medium w-40">Monthly SIP</th>
+                    <th className="px-6 py-3 font-medium w-32">Exp. Rate %</th>
                     <th className="px-6 py-3 font-medium">Proj. Value</th>
                   </tr>
                 </thead>
@@ -202,14 +202,34 @@ export default function MutualFunds() {
                             </button>
                           </div>
                         </td>
-                        <td className="px-6 py-4">
-                          <div className="relative">
-                            <input 
-                              type="number" 
-                              value={inputs.rate}
-                              onChange={(e) => handleInputChange(fund.tradingsymbol, 'rate', e.target.value)}
-                              className="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none"
-                            />
+                        <td className="px-4 py-4">
+                          <div className="flex items-center gap-1">
+                            <button
+                              onClick={() => handleInputChange(fund.tradingsymbol, 'rate', Math.max(0, inputs.rate - 1))}
+                              className="p-1 border border-gray-300 rounded hover:bg-gray-100 transition-colors"
+                              type="button"
+                            >
+                              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+                              </svg>
+                            </button>
+                            <div className="relative flex-1">
+                              <input 
+                                type="number" 
+                                value={inputs.rate}
+                                onChange={(e) => handleInputChange(fund.tradingsymbol, 'rate', e.target.value)}
+                                className="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                              />
+                            </div>
+                            <button
+                              onClick={() => handleInputChange(fund.tradingsymbol, 'rate', inputs.rate + 1)}
+                              className="p-1 border border-gray-300 rounded hover:bg-gray-100 transition-colors"
+                              type="button"
+                            >
+                              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                              </svg>
+                            </button>
                           </div>
                         </td>
                         <td className="px-6 py-4 font-medium text-blue-600">
@@ -240,7 +260,7 @@ export default function MutualFunds() {
                     type="number"
                     value={years}
                     onChange={(e) => setYears(Number(e.target.value))}
-                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                    className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   />
                 </div>
                 <p className="text-xs text-gray-500 mt-2">
