@@ -1,5 +1,7 @@
 import feedparser
 import urllib.parse
+from datetime import datetime, timedelta
+from dateutil import parser
 
 class NewsService:
     def get_news(self, symbol: str):
@@ -9,13 +11,27 @@ class NewsService:
         
         feed = feedparser.parse(rss_url)
         
-        
         articles = []
-        for entry in feed.entries[:10]:  # Limit to 10 articles
+        seven_days_ago = datetime.now(datetime.timezone.utc) - timedelta(days=7)
+
+        for entry in feed.entries:
             title = entry.get('title', 'No title')
             link = entry.get('link', '#')
-            published = entry.get('published', 'Unknown date')
+            published_str = entry.get('published', '')
             
+            # Parse date
+            try:
+                published_dt = parser.parse(published_str)
+                # Ensure timezone awareness for comparison
+                if published_dt.tzinfo is None:
+                     published_dt = published_dt.replace(tzinfo=datetime.timezone.utc)
+                
+                if published_dt < seven_days_ago:
+                    continue
+            except Exception:
+                # If date parsing fails, keep the article (or skip, but safer to keep recent-looking ones)
+                pass
+
             # Try to get source from different possible locations
             source = "Google News"
             if hasattr(entry, 'source') and hasattr(entry.source, 'title'):
@@ -26,9 +42,12 @@ class NewsService:
             articles.append({
                 "title": title,
                 "link": link,
-                "published": published,
+                "published": published_str,
                 "source": source
             })
+            
+            if len(articles) >= 5: # Limit to 5 relevant articles per stock
+                break
         
         return articles
 

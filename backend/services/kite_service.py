@@ -34,10 +34,10 @@ class KiteService:
         if not self.kite or not self.access_token:
             # Return mock data if no credentials
             return [
-                {"tradingsymbol": "HDFCBANK", "quantity": 50, "average_price": 1500.0, "last_price": 1550.0, "pnl": 2500.0},
-                {"tradingsymbol": "INFY", "quantity": 20, "average_price": 1400.0, "last_price": 1380.0, "pnl": -400.0},
-                {"tradingsymbol": "RELIANCE", "quantity": 10, "average_price": 2400.0, "last_price": 2450.0, "pnl": 500.0},
-                {"tradingsymbol": "TATASTEEL", "quantity": 100, "average_price": 120.0, "last_price": 125.0, "pnl": 500.0}
+                {"tradingsymbol": "HDFCBANK", "quantity": 50, "average_price": 1500.0, "last_price": 1550.0, "pnl": 2500.0, "day_change": 25.0, "day_change_percentage": 1.64},
+                {"tradingsymbol": "INFY", "quantity": 20, "average_price": 1400.0, "last_price": 1380.0, "pnl": -400.0, "day_change": -15.0, "day_change_percentage": -1.08},
+                {"tradingsymbol": "RELIANCE", "quantity": 10, "average_price": 2400.0, "last_price": 2450.0, "pnl": 500.0, "day_change": 12.0, "day_change_percentage": 0.49},
+                {"tradingsymbol": "TATASTEEL", "quantity": 100, "average_price": 120.0, "last_price": 125.0, "pnl": 500.0, "day_change": 2.5, "day_change_percentage": 2.04}
             ]
         try:
             return self.kite.holdings()
@@ -45,10 +45,10 @@ class KiteService:
             print(f"Error fetching holdings: {e}")
             # Fallback to mock data for demo purposes if API fails
             return [
-                {"tradingsymbol": "HDFCBANK", "quantity": 50, "average_price": 1500.0, "last_price": 1550.0, "pnl": 2500.0},
-                {"tradingsymbol": "INFY", "quantity": 20, "average_price": 1400.0, "last_price": 1380.0, "pnl": -400.0},
-                {"tradingsymbol": "RELIANCE", "quantity": 10, "average_price": 2400.0, "last_price": 2450.0, "pnl": 500.0},
-                {"tradingsymbol": "TATASTEEL", "quantity": 100, "average_price": 120.0, "last_price": 125.0, "pnl": 500.0}
+                {"tradingsymbol": "HDFCBANK", "quantity": 50, "average_price": 1500.0, "last_price": 1550.0, "pnl": 2500.0, "day_change": 25.0, "day_change_percentage": 1.64},
+                {"tradingsymbol": "INFY", "quantity": 20, "average_price": 1400.0, "last_price": 1380.0, "pnl": -400.0, "day_change": -15.0, "day_change_percentage": -1.08},
+                {"tradingsymbol": "RELIANCE", "quantity": 10, "average_price": 2400.0, "last_price": 2450.0, "pnl": 500.0, "day_change": 12.0, "day_change_percentage": 0.49},
+                {"tradingsymbol": "TATASTEEL", "quantity": 100, "average_price": 120.0, "last_price": 125.0, "pnl": 500.0, "day_change": 2.5, "day_change_percentage": 2.04}
             ]
 
 kite_service = KiteService()

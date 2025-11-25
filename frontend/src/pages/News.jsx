@@ -16,12 +16,12 @@ export default function News() {
       setHoldings(stocks);
       
       // Then fetch news for each stock
-      const newsPromises = stocks.slice(0, 5).map(async (stock) => {
+      const newsPromises = stocks.map(async (stock) => {
         try {
           const response = await axios.get(`http://localhost:8000/api/news/${stock.tradingsymbol}`);
           return {
             symbol: stock.tradingsymbol,
-            articles: response.data.data.slice(0, 3) // Limit to 3 articles per stock
+            articles: response.data.data // Backend will handle date filtering and limit
           };
         } catch (err) {
           console.error(`Failed to fetch news for ${stock.tradingsymbol}`, err);

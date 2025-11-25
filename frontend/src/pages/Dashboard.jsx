@@ -7,6 +7,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isConnected, setIsConnected] = useState(false);
+  const [sortConfig, setSortConfig] = useState({ key: 'currentValue', direction: 'desc' });
 
   const checkConnection = async () => {
     try {
@@ -61,9 +62,47 @@ export default function Dashboard() {
     fetchHoldings();
   }, []);
 
+  const handleSort = (key) => {
+    let direction = 'asc';
+    if (sortConfig.key === key && sortConfig.direction === 'asc') {
+      direction = 'desc';
+    }
+    setSortConfig({ key, direction });
+  };
+
+  const sortedHoldings = [...holdings].sort((a, b) => {
+    let aValue, bValue;
+
+    // Handle calculated fields
+    if (sortConfig.key === 'currentValue') {
+      aValue = a.last_price * a.quantity;
+      bValue = b.last_price * b.quantity;
+    } else {
+      aValue = a[sortConfig.key];
+      bValue = b[sortConfig.key];
+    }
+
+    if (aValue < bValue) {
+      return sortConfig.direction === 'asc' ? -1 : 1;
+    }
+    if (aValue > bValue) {
+      return sortConfig.direction === 'asc' ? 1 : -1;
+    }
+    return 0;
+  });
+
+  const SortIcon = ({ columnKey }) => {
+    if (sortConfig.key !== columnKey) return <div className="w-4 h-4 ml-1 inline-block opacity-20">↕</div>;
+    return sortConfig.direction === 'asc' 
+      ? <div className="w-4 h-4 ml-1 inline-block text-blue-600">↑</div> 
+      : <div className="w-4 h-4 ml-1 inline-block text-blue-600">↓</div>;
+  };
+
   const totalValue = holdings.reduce((acc, curr) => acc + (curr.last_price * curr.quantity), 0);
   const totalPnL = holdings.reduce((acc, curr) => acc + curr.pnl, 0);
+  const totalDayChange = holdings.reduce((acc, curr) => acc + (curr.day_change || 0) * curr.quantity, 0);
   const isProfitable = totalPnL >= 0;
+  const isDayProfitable = totalDayChange >= 0;
 
   // Show authentication overlay if not connected
   if (!isConnected && !loading) {
@@ -125,7 +164,7 @@ export default function Dashboard() {
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
           <p className="text-sm text-gray-500 font-medium">Total Investment Value</p>
           <p className="text-3xl font-bold text-gray-900 mt-2">₹{totalValue.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</p>
@@ -136,6 +175,15 @@ export default function Dashboard() {
             {isProfitable ? <TrendingUp size={24} className="mr-2" /> : <TrendingDown size={24} className="mr-2" />}
             <p className="text-3xl font-bold">
               {isProfitable ? '+' : ''}₹{totalPnL.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
+            </p>
+          </div>
+        </div>
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+          <p className="text-sm text-gray-500 font-medium">Total Day Change</p>
+          <div className={`flex items-center mt-2 ${isDayProfitable ? 'text-green-600' : 'text-red-600'}`}>
+            {isDayProfitable ? <TrendingUp size={24} className="mr-2" /> : <TrendingDown size={24} className="mr-2" />}
+            <p className="text-3xl font-bold">
+              {isDayProfitable ? '+' : ''}₹{totalDayChange.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
             </p>
           </div>
         </div>
@@ -158,18 +206,56 @@ export default function Dashboard() {
             <table className="w-full text-left">
               <thead className="bg-gray-50 text-gray-600 text-sm">
                 <tr>
-                  <th className="px-6 py-3 font-medium">Instrument</th>
-                  <th className="px-6 py-3 font-medium">Qty</th>
-                  <th className="px-6 py-3 font-medium">Avg. Cost</th>
-                  <th className="px-6 py-3 font-medium">LTP</th>
-                  <th className="px-6 py-3 font-medium">Cur. Value</th>
-                  <th className="px-6 py-3 font-medium">P&L</th>
+                  <th 
+                    className="px-6 py-3 font-medium cursor-pointer hover:bg-gray-100 transition-colors select-none"
+                    onClick={() => handleSort('tradingsymbol')}
+                  >
+                    Instrument <SortIcon columnKey="tradingsymbol" />
+                  </th>
+                  <th 
+                    className="px-6 py-3 font-medium cursor-pointer hover:bg-gray-100 transition-colors select-none"
+                    onClick={() => handleSort('quantity')}
+                  >
+                    Qty <SortIcon columnKey="quantity" />
+                  </th>
+                  <th 
+                    className="px-6 py-3 font-medium cursor-pointer hover:bg-gray-100 transition-colors select-none"
+                    onClick={() => handleSort('average_price')}
+                  >
+                    Avg. Cost <SortIcon columnKey="average_price" />
+                  </th>
+                  <th 
+                    className="px-6 py-3 font-medium cursor-pointer hover:bg-gray-100 transition-colors select-none"
+                    onClick={() => handleSort('last_price')}
+                  >
+                    LTP <SortIcon columnKey="last_price" />
+                  </th>
+                  <th 
+                    className="px-6 py-3 font-medium cursor-pointer hover:bg-gray-100 transition-colors select-none"
+                    onClick={() => handleSort('day_change_percentage')}
+                  >
+                    Day Chg % <SortIcon columnKey="day_change_percentage" />
+                  </th>
+                  <th 
+                    className="px-6 py-3 font-medium cursor-pointer hover:bg-gray-100 transition-colors select-none"
+                    onClick={() => handleSort('currentValue')}
+                  >
+                    Cur. Value <SortIcon columnKey="currentValue" />
+                  </th>
+                  <th 
+                    className="px-6 py-3 font-medium cursor-pointer hover:bg-gray-100 transition-colors select-none"
+                    onClick={() => handleSort('pnl')}
+                  >
+                    P&L <SortIcon columnKey="pnl" />
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
-                {holdings.map((stock, index) => {
+                {sortedHoldings.map((stock, index) => {
                   const currentValue = stock.last_price * stock.quantity;
                   const isStockProfitable = stock.pnl >= 0;
+                  const dayChange = stock.day_change_percentage || 0;
+                  const isDayPositive = dayChange >= 0;
                   
                   return (
                     <tr key={index} className="hover:bg-gray-50 transition-colors">
@@ -177,9 +263,12 @@ export default function Dashboard() {
                       <td className="px-6 py-4 text-gray-600">{stock.quantity}</td>
                       <td className="px-6 py-4 text-gray-600">₹{stock.average_price.toFixed(2)}</td>
                       <td className="px-6 py-4 text-gray-600">₹{stock.last_price.toFixed(2)}</td>
-                      <td className="px-6 py-4 text-gray-900 font-medium">₹{currentValue.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</td>
+                      <td className={`px-6 py-4 font-medium ${isDayPositive ? 'text-green-600' : 'text-red-600'}`}>
+                        {dayChange > 0 ? '+' : ''}{dayChange.toFixed(2)}%
+                      </td>
+                      <td className="px-6 py-4 text-gray-900 font-medium">₹{currentValue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                       <td className={`px-6 py-4 font-medium ${isStockProfitable ? 'text-green-600' : 'text-red-600'}`}>
-                        {isStockProfitable ? '+' : ''}₹{stock.pnl.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
+                        {isStockProfitable ? '+' : ''}₹{stock.pnl.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </td>
                     </tr>
                   );
